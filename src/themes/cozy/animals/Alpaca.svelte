@@ -1,5 +1,11 @@
 <!-- A cosy alpaca lying in the grass, head turned to the viewer. viewBox 140 × 110. -->
-<svg viewBox="0 0 140 110" aria-hidden="true">
+<script lang="ts">
+  import SantaHat from '../SantaHat.svelte';
+
+  let { festive = false }: { festive?: boolean } = $props();
+</script>
+
+<svg viewBox="0 0 140 110" aria-hidden="true" overflow="visible">
   <g stroke="#5b4033" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
     <!-- tail -->
     <circle cx="127" cy="79" r="6.5" fill="#fff7ec" />
@@ -40,4 +46,7 @@
   <path d="M 47.6 35.6 l -2.4 -1.4 M 68.4 35.6 l 2.4 -1.4" stroke="#2b1d14" stroke-width="1.5" stroke-linecap="round" />
   <ellipse cx="58" cy="47.5" rx="8" ry="5.6" fill="#f3e2c8" stroke="#5b4033" stroke-width="2" />
   <path d="M 55.5 45.3 Q 58 47 60.5 45.3 M 58 46.9 L 58 48.7 M 55.2 50.3 Q 58 52.8 60.8 50.3" fill="none" stroke="#5b4033" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  {#if festive}
+    <SantaHat x={58} y={20} scale={0.72} rotate={-10} stroke={3} />
+  {/if}
 </svg>

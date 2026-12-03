@@ -44,18 +44,30 @@
   const frontPath = toPath(FRONT);
   const blades = scatter(110, 7);
   const daisies = scatter(18, 31);
+  const sparkles = scatter(40, 53);
+</script>
+
+<script lang="ts">
+  /** `snowy`: winter hills for the Christmas variant – snow instead of grass and daisies. */
+  let { snowy = false }: { snowy?: boolean } = $props();
 </script>
 
 <svg viewBox="0 0 240 40" aria-hidden="true">
-  <path d={backPath} fill="#dcefc9" />
-  <path d={frontPath} fill="#c6e3ad" />
-  <g stroke="#a6d08f" stroke-width="0.45" stroke-linecap="round" fill="none">
-    {#each blades as b}
-      <path d="M {b.x} {b.y} q {b.dir * 0.2} -1.1 {b.dir * 0.8} -1.7" />
+  <path d={backPath} fill={snowy ? '#edf3fa' : '#dcefc9'} />
+  <path d={frontPath} fill={snowy ? '#fbfdff' : '#c6e3ad'} />
+  {#if snowy}
+    {#each sparkles as p}
+      <circle cx={p.x} cy={p.y} r="0.35" fill="#c9dcef" />
     {/each}
-  </g>
-  {#each daisies as d}
-    <circle cx={d.x} cy={d.y} r="0.75" fill="#fff" />
-    <circle cx={d.x} cy={d.y} r="0.3" fill="#ffcf4a" />
-  {/each}
+  {:else}
+    <g stroke="#a6d08f" stroke-width="0.45" stroke-linecap="round" fill="none">
+      {#each blades as b}
+        <path d="M {b.x} {b.y} q {b.dir * 0.2} -1.1 {b.dir * 0.8} -1.7" />
+      {/each}
+    </g>
+    {#each daisies as d}
+      <circle cx={d.x} cy={d.y} r="0.75" fill="#fff" />
+      <circle cx={d.x} cy={d.y} r="0.3" fill="#ffcf4a" />
+    {/each}
+  {/if}
 </svg>

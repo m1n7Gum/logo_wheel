@@ -6,13 +6,23 @@ export interface Settings {
   lastWheelId: string | null;
   /** Side bar collapsed behind the menu button, so children only see the wheel. */
   toolbarHidden: boolean;
+  /** Latest `NEWS_VERSION` the options have been opened at; anything newer is marked „Neu“. */
+  seenNews: number;
 }
+
+/**
+ * Bump when adding something worth pointing out (and tag it with this number, e.g. `Theme.news`).
+ * Until the options are opened, the options button shows a „Neu“ badge.
+ * 1: Christmas theme „Tierweihnacht“.
+ */
+export const NEWS_VERSION = 1;
 
 export const DEFAULT_SETTINGS: Settings = {
   themeId: 'classic',
   muted: false,
   lastWheelId: null,
   toolbarHidden: false,
+  seenNews: NEWS_VERSION,
 };
 
 const STORAGE_KEY = 'gluecksrad.settings';
@@ -20,7 +30,8 @@ const STORAGE_KEY = 'gluecksrad.settings';
 export function loadSettings(storage: KeyValueStorage = localStorage): Settings {
   try {
     const raw = storage.getItem(STORAGE_KEY);
-    return { ...DEFAULT_SETTINGS, ...(raw ? JSON.parse(raw) : {}) };
+    // Fresh installs have nothing new to discover; existing users have seen no news yet.
+    return raw ? { ...DEFAULT_SETTINGS, seenNews: 0, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
   } catch {
     return { ...DEFAULT_SETTINGS };
   }

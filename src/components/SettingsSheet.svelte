@@ -7,6 +7,11 @@
   import type { Theme } from '../themes/types';
   import { ARASAAC_CREDIT } from '../lib/pictures/arasaac';
   import { pictureCache } from '../lib/pictures/offlineCache.svelte';
+  import { NEWS_VERSION } from '../lib/storage/settings';
+
+  // Opening the options counts as having seen the news; keep the „Neu“ marks while open.
+  const seenNews = app.settings.seenNews;
+  if (seenNews < NEWS_VERSION) app.updateSettings({ seenNews: NEWS_VERSION });
 
   let message = $state('');
 
@@ -82,6 +87,7 @@
         >
           <span class="swatch" style:background={swatch(theme)}></span>
           {theme.name}
+          {#if (theme.news ?? 0) > seenNews}<span class="badge">Neu</span>{/if}
         </button>
       {/each}
     </div>
@@ -218,6 +224,7 @@
     gap: 10px;
   }
   .theme {
+    position: relative;
     display: grid;
     justify-items: center;
     gap: 8px;
@@ -228,6 +235,17 @@
     color: var(--text);
     font: 700 16px var(--font-family);
     cursor: pointer;
+  }
+  .theme .badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 12px;
+    font-weight: 800;
   }
   .theme.selected {
     border-color: var(--accent);

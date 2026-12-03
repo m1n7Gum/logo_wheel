@@ -1,4 +1,10 @@
-<svg viewBox="0 0 120 120" aria-hidden="true">
+<script lang="ts">
+  import SantaHat from '../SantaHat.svelte';
+
+  let { festive = false }: { festive?: boolean } = $props();
+</script>
+
+<svg viewBox="0 0 120 120" aria-hidden="true" overflow="visible">
   <g stroke="#5b4033" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
     <!-- horns -->
     <path d="M 36 37 C 24 37 13 30 10 17 C 17 23 27 26 39 28 Z" fill="#f7eedb" />
@@ -33,18 +39,23 @@
     stroke-width="1.8"
     stroke-linecap="round"
   />
-  <!-- flower -->
-  <g transform="translate(83 34)" stroke="#5b4033" stroke-width="1.4">
-    <circle cx="0" cy="-4" r="3.2" fill="#fff" />
-    <circle cx="3.8" cy="-1.2" r="3.2" fill="#fff" />
-    <circle cx="2.4" cy="3.3" r="3.2" fill="#fff" />
-    <circle cx="-2.4" cy="3.3" r="3.2" fill="#fff" />
-    <circle cx="-3.8" cy="-1.2" r="3.2" fill="#fff" />
-    <circle r="2.4" fill="#ffcf4a" />
-  </g>
+  <!-- flower (the Santa hat takes its place at Christmas) -->
+  {#if !festive}
+    <g transform="translate(83 34)" stroke="#5b4033" stroke-width="1.4">
+      <circle cx="0" cy="-4" r="3.2" fill="#fff" />
+      <circle cx="3.8" cy="-1.2" r="3.2" fill="#fff" />
+      <circle cx="2.4" cy="3.3" r="3.2" fill="#fff" />
+      <circle cx="-2.4" cy="3.3" r="3.2" fill="#fff" />
+      <circle cx="-3.8" cy="-1.2" r="3.2" fill="#fff" />
+      <circle r="2.4" fill="#ffcf4a" />
+    </g>
+  {/if}
   <!-- snout -->
   <ellipse cx="60" cy="86" rx="21" ry="13.5" fill="#f6cfa8" stroke="#5b4033" stroke-width="2.6" />
   <ellipse cx="52" cy="85" rx="2.6" ry="3.4" fill="#7a4430" />
   <ellipse cx="68" cy="85" rx="2.6" ry="3.4" fill="#7a4430" />
   <path d="M 55 94 Q 60 97.5 65 94" fill="none" stroke="#5b4033" stroke-width="2.2" stroke-linecap="round" />
+  {#if festive}
+    <SantaHat x={60} y={30} scale={1.05} rotate={7} />
+  {/if}
 </svg>

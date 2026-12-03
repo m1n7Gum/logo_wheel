@@ -126,6 +126,7 @@
   {#if app.settings.toolbarHidden}
     <button class="menu" onclick={() => app.updateSettings({ toolbarHidden: false })} aria-label="Menü einblenden">
       <Icon name="menu" />
+      {#if app.hasNews}<span class="news-dot"></span>{/if}
     </button>
   {:else}
     <Toolbar disabled={spinning} />
@@ -166,6 +167,17 @@
   /* Side bar collapsed: the wheel area gets the whole screen. */
   .screen.full {
     grid-template: 1fr / 1fr;
+  }
+  /* Hints at the „Neu“ badge on the options button behind the collapsed menu. */
+  .news-dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--accent);
   }
   .menu {
     position: absolute;

@@ -6,7 +6,7 @@ import {
   parseBackup,
   type WheelRepository,
 } from '../storage/wheelRepository';
-import { loadSettings, saveSettings, type Settings } from '../storage/settings';
+import { loadSettings, NEWS_VERSION, saveSettings, type Settings } from '../storage/settings';
 import { remainingEntries, removeFromRun, resetRun, startRun, type RunSession } from '../spin/runSession';
 import { getTheme } from '../../themes/registry';
 
@@ -39,6 +39,8 @@ export class AppState {
   );
   removedCount = $derived((this.activeWheel?.entries.length ?? 0) - this.remaining.length);
   theme = $derived(getTheme(this.settings.themeId));
+  /** Something new in the options that has not been looked at yet. */
+  hasNews = $derived(this.settings.seenNews < NEWS_VERSION);
 
   constructor(private repo: WheelRepository = createLocalStorageRepository()) {
     this.wheels = repo.loadAll();

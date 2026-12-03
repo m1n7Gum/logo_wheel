@@ -10,6 +10,8 @@ export interface Theme {
   name: string;
   /** Sort position in the theme picker. */
   order: number;
+  /** `NEWS_VERSION` that introduced the theme; marked „Neu“ in the picker for existing users. */
+  news?: number;
   tokens: ThemeTokens;
   /** Segment fill colors, used in rotation. */
   segmentColors: string[];

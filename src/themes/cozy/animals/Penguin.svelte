@@ -1,4 +1,10 @@
-<svg viewBox="0 0 120 120" aria-hidden="true">
+<script lang="ts">
+  import SantaHat from '../SantaHat.svelte';
+
+  let { festive = false }: { festive?: boolean } = $props();
+</script>
+
+<svg viewBox="0 0 120 120" aria-hidden="true" overflow="visible">
   <g stroke="#5b4033" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
     <!-- feet -->
     <ellipse cx="47" cy="109" rx="10" ry="5" fill="#f6a33b" />
@@ -36,4 +42,7 @@
     stroke-width="1.8"
     stroke-linejoin="round"
   />
+  {#if festive}
+    <SantaHat x={60} y={23} scale={1.15} rotate={-8} />
+  {/if}
 </svg>

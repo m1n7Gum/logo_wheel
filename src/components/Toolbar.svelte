@@ -74,6 +74,7 @@
     <button class="tile" onclick={() => (app.settingsOpen = true)} {disabled}>
       <Icon name="settings" />
       <span>Optionen</span>
+      {#if app.hasNews}<span class="badge">Neu</span>{/if}
     </button>
   </div>
 </nav>
@@ -100,6 +101,7 @@
     background: transparent;
   }
   .tile {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -117,6 +119,19 @@
     text-align: center;
     cursor: pointer;
     transition: transform 0.1s, background-color 0.2s, color 0.2s;
+  }
+  .badge {
+    position: absolute;
+    top: -7px;
+    right: -5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   }
   .tile:active:not(:disabled) {
     transform: scale(0.96);
